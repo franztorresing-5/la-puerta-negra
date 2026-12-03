@@ -1,4 +1,5 @@
 import Navbar from './navbar';
+import CopyButton from './copy-button';
 import { MapPin, Clock, BellRing, Utensils, ChefHat, Star, MessageSquareQuote, CreditCard, Landmark } from 'lucide-react';
 import Image from 'next/image';
 // ==========================================
@@ -329,24 +330,26 @@ const TransferInfoSection = () => (
             <div>
               <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Banco</p>
               <p className="font-bold text-slate-800 flex items-center gap-2">
-                <CreditCard size={16} className="text-amber-500" /> BBVA Bancomer
+                <CreditCard size={16} className="text-amber-500" /> Mercado Pago W
               </p>
             </div>
             <div>
               <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Titular</p>
-              <p className="font-bold text-slate-800">Restaurante La Puerta Negra</p>
-            </div>
-            <div>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Cuenta</p>
-              <p className="font-medium text-slate-700">0123456789</p>
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-medium text-slate-700">Luis Fernando Lopez Duran</p>
+                <CopyButton value="Luis Fernando Lopez Duran" />
+              </div>
             </div>
             <div>
               <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">CLABE Interbancaria</p>
-              <p className="font-medium text-slate-700">012 345 67890 123456 7</p>
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-medium text-slate-700">722969014713481143</p>
+                <CopyButton value="722969014713481143" />
+              </div>
             </div>
           </div>
           <p className="text-xs text-slate-500 mt-4 italic bg-stone-50 p-3 rounded-lg border border-stone-200">
-            * Por favor, envía tu comprobante de pago a nuestro personal o vía WhatsApp para confirmar tu orden.
+            * Por favor, mostrar tu comprobante de pago a nuestro personal.
           </p>
         </div>
       </div>
