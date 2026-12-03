@@ -1,5 +1,5 @@
 import Navbar from './navbar';
-import { MapPin, Clock, BellRing, Utensils, ChefHat, Coffee, CakeSlice, Star, MessageSquareQuote, CreditCard, Landmark } from 'lucide-react';
+import { MapPin, Clock, BellRing, Utensils, ChefHat, Star, MessageSquareQuote, CreditCard, Landmark } from 'lucide-react';
 import Image from 'next/image';
 // ==========================================
 // 1. CONFIGURACIÓN DEL RESTAURANTE
@@ -10,6 +10,10 @@ const siteConfig = {
   mapsLink: "https://maps.app.goo.gl/YDB3McdGdmAyKaiX6",
   schedule: "Lunes a Viernes de 1:00 PM a 5:00 PM",
   mapsrese:"https://search.google.com/local/writereview?placeid=ChIJ0bTaC2H50YURAGoiZ6Ld5V4",
+  socialLinks: {
+    facebook: "https://www.facebook.com/search/top?q=La%20Puerta%20Negra%20Salvatierra%2079",
+    instagram: "https://www.instagram.com/explore/search/keyword/?q=La%20Puerta%20Negra%20Salvatierra%2079",
+  },
 
   // Avisos (Lógica de 1 a 3 tarjetas)
   notices: [
@@ -38,25 +42,17 @@ const siteConfig = {
         "Ensalada verde con pollo o atún", "Hígado encebollado"
       ]
     },
-    tiempo4: { title: "4. Guarniciones", items: ["Ensalada", "Nopales", "Verduras al vapor", "Frijoles"] }
+    guarniciones: ["Ensalada", "Nopales", "Verduras al vapor", "Frijoles"],
+    tiempo4: { title: "4. Postre del día" }
   },
-
-  // Nueva sección A la Carta
-  menuALaCarta: {
-    entradas: [
-      { name: "Guacamole Tradicional", desc: "Acompañado con totopos recién hechos.", price: "$85" },
-      { name: "Queso Fundido", desc: "Con champiñones o chorizo.", price: "$110" },
-      { name: "Ensalada Fresca", desc: "Mix de lechugas, jitomate, pepino y aderezo de la casa.", price: "$75" }
-    ],
-    postres: [
-      { name: "Flan Napolitano", desc: "Receta especial de la casa con caramelo.", price: "$45" },
-      { name: "Pastel de Elote", desc: "Esponjoso y servido caliente.", price: "$55" },
-      { name: "Fresas con Crema", desc: "Fresas frescas con nuestra crema dulce secreta.", price: "$60" }
-    ],
-    bebidas: [
-      { name: "Jarra de Agua Fresca", desc: "Sabor del día (Horchata, Jamaica, Tamarindo).", price: "$70" },
-      { name: "Café de Olla", desc: "Tradicional con canela y piloncillo.", price: "$35" },
-      { name: "Refrescos de lata", desc: "Coca-Cola, Sidral, Sprite.", price: "$30" }
+  menuEspecial: {
+    incluye: ["Sopa del día", "Arroz", "Espagueti", "Postre del día", "Agua del día"],
+    platillos: [
+      { name: "Pechuga Empanizada", desc: "Acompañada de ensalada fresca y guarnición a elegir.", price: "$120.00" },
+      { name: "Milanesa de Res", desc: "Dorada a la perfección, servida con frijoles y arroz.", price: "$130.00" },
+      { name: "Tacos Dorados de Pollo", desc: "Orden de 4, bañados en crema, queso y lechuga fresca.", price: "$95.00" },
+      { name: "Costilla Asada de Res", desc: "Corte jugoso acompañado de nopales asados y cebollitas.", price: "$145.00" },
+      { name: "Mole Poblano con Pollo", desc: "Receta tradicional con un toque dulce, servido con arroz.", price: "$115.00" }
     ]
   }
 };
@@ -86,11 +82,25 @@ const Hero = () => (
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a href="#menu" className="w-full sm:w-auto px-8 py-4 bg-[#E4007C] text-white rounded-full font-bold uppercase tracking-wider hover:bg-[#E4007C] transition-colors shadow-xl flex items-center justify-center gap-2">
-            <Utensils size={18} /> Ver Carta y Menú
+            <Utensils size={18} /> Ver Menú
           </a>
           <div className="flex items-center gap-2 text-[#0400A3] text-sm font-bold px-6 py-4 bg-[#00CDE3] rounded-full shadow-md w-full sm:w-auto justify-center border border-gray-100">
             <Clock size={18} className="text-[#0400A3]" />
             {siteConfig.schedule}
+          </div>
+          <div className="flex items-center justify-center gap-3">
+            <a href={siteConfig.socialLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Buscar La Puerta Negra en Facebook" className="w-12 h-12 rounded-full bg-[#e1306c] text-white shadow-md flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="w-9 h-9" fill="currentColor">
+                <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z" />
+              </svg>
+            </a>
+            <a href={siteConfig.socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Buscar La Puerta Negra en Instagram" className="w-12 h-12 rounded-full bg-white text-[#E1306C] shadow-md flex items-center justify-center hover:-translate-y-1 transition-transform">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
@@ -140,132 +150,63 @@ const MenuSection = () => (
   <section id="menu" className="py-24 bg-stone-100 relative">
     <div className="container mx-auto px-6 max-w-6xl">
       <div className="text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-serif text-[#E4007C] mb-4">Nuestra Carta</h2>
-        <p className="text-slate-600 font-medium">Disfruta de nuestro menú 4 tiempos o elige tus favoritos a la carta.</p>
+        <h2 className="text-4xl md:text-5xl font-serif text-[#E4007C] mb-4">Nuestro Menú</h2>
+        <p className="text-slate-600 font-medium">Comida casera para disfrutar en familia.</p>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-12">
+      <div className="max-w-4xl mx-auto">
+        <div className="bg-white p-8 rounded-3xl shadow-xl border-t-8 border-t-[#00CDE3]">
+          <div className="flex items-center gap-3 mb-8 border-b border-gray-100 pb-4">
+            <Utensils className="text-amber-500" size={28} />
+            <h3 className="text-2xl font-serif font-bold text-emerald-950">Menú de 4 tiempos (incluye agua del día)</h3>
+          </div>
 
-        {/* COLUMNA IZQUIERDA: MENÚ EJECUTIVO (COMIDA CORRIDA) */}
-        <div className="lg:w-1/2 space-y-8">
-          <div className="bg-white p-8 rounded-3xl shadow-xl border-t-8 border-t-[#00CDE3]">
-            <div className="flex items-center gap-3 mb-8 border-b border-gray-100 pb-4">
-              <Utensils className="text-amber-500" size={28} />
-              <h3 className="text-2xl font-serif font-bold text-emerald-950">Menú 4 tiempos</h3>
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {[siteConfig.menuEjecutivo.tiempo1, siteConfig.menuEjecutivo.tiempo2].map((tiempo) => (
+                <div key={tiempo.title}>
+                  <h4 className="font-bold text-amber-700 mb-3">{tiempo.title}</h4>
+                  {'items' in tiempo && (
+                    <ul className="space-y-2">
+                      {tiempo.items.map((item) => (
+                        <li key={item} className="text-slate-700 text-sm font-medium flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" /> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
             </div>
 
-            <div className="space-y-8">
-              {/* Tiempos 1 y 2 */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="font-bold text-amber-700 mb-3">{siteConfig.menuEjecutivo.tiempo1.title}</h4>
-                  <ul className="space-y-2">
-                    {siteConfig.menuEjecutivo.tiempo1.items.map((item, i) => (
-                      <li key={i} className="text-slate-700 text-sm font-medium flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" /> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="font-bold text-amber-700 mb-3">{siteConfig.menuEjecutivo.tiempo2.title}</h4>
-                  <ul className="space-y-2">
-                    {siteConfig.menuEjecutivo.tiempo2.items.map((item, i) => (
-                      <li key={i} className="text-slate-700 text-sm font-medium flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" /> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            <div className="bg-stone-50 p-6 rounded-xl border border-stone-200">
+              <h4 className="font-bold text-emerald-900 mb-4 text-lg border-b border-stone-200 pb-2">
+                {siteConfig.menuEjecutivo.tiempo3.title}
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4">
+                {siteConfig.menuEjecutivo.tiempo3.items.map((item) => (
+                  <div key={item} className="flex items-start gap-2">
+                    <span className="text-amber-500 mt-0.5">✦</span>
+                    <span className="text-slate-700 text-sm font-medium">{item}</span>
+                  </div>
+                ))}
               </div>
-
-              {/* Plato Fuerte */}
-              <div className="bg-stone-50 p-6 rounded-xl border border-stone-200">
-                <h4 className="font-bold text-emerald-900 mb-4 text-lg border-b border-stone-200 pb-2">
-                  {siteConfig.menuEjecutivo.tiempo3.title}
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4">
-                  {siteConfig.menuEjecutivo.tiempo3.items.map((item, i) => (
-                    <div key={i} className="flex items-start gap-2">
-                      <span className="text-amber-500 mt-0.5">✦</span>
-                      <span className="text-slate-700 text-sm font-medium">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Guarniciones */}
-              <div>
-                <h4 className="font-bold text-amber-700 mb-3">{siteConfig.menuEjecutivo.tiempo4.title}</h4>
+              <div className="mt-6 border-t border-stone-200 pt-4">
+                <h5 className="font-bold text-amber-700 mb-3">Guarniciones a elegir</h5>
                 <div className="flex flex-wrap gap-2">
-                  {siteConfig.menuEjecutivo.tiempo4.items.map((item, i) => (
-                    <span key={i} className="bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-100">
+                  {siteConfig.menuEjecutivo.guarniciones.map((item) => (
+                    <span key={item} className="bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-100">
                       {item}
                     </span>
                   ))}
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* COLUMNA DERECHA: A LA CARTA */}
-        <div className="lg:w-1/2 space-y-8">
-
-          {/* Entradas */}
-          <div className="bg-[#08E300] p-8 rounded-3xl shadow-lg border border-gray-100">
-            <h3 className="text-2xl font-serif font-bold text-emerald-950 mb-6 flex items-center gap-3">
-              <span className="bg-amber-100 text-amber-700 p-2 rounded-lg"><Utensils size={20} /></span> Entradas
-            </h3>
-            <div className="space-y-4">
-              {siteConfig.menuALaCarta.entradas.map((item, i) => (
-                <div key={i} className="flex justify-between items-start border-b border-gray-50 pb-4 last:border-0 last:pb-0">
-                  <div>
-                    <h4 className="font-bold text-slate-800">{item.name}</h4>
-                    <p className="text-white text-sm">{item.desc}</p>
-                  </div>
-                  <span className="font-bold text-white">{item.price}</span>
-                </div>
-              ))}
+            <div>
+              <h4 className="font-bold text-amber-700 mb-3">{siteConfig.menuEjecutivo.tiempo4.title}</h4>
             </div>
           </div>
-
-          {/* Postres */}
-          <div className="bg-[#E4007C] p-8 rounded-3xl shadow-lg border border-gray-100">
-            <h3 className="text-2xl font-serif font-bold text-white mb-6 flex items-center gap-3">
-              <span className="bg-rose-100 text-rose-700 p-2 rounded-lg"><CakeSlice size={20} /></span> Postres
-            </h3>
-            <div className="space-y-4">
-              {siteConfig.menuALaCarta.postres.map((item, i) => (
-                <div key={i} className="flex justify-between items-start border-b border-gray-50 pb-4 last:border-0 last:pb-0">
-                  <div>
-                    <h4 className="font-bold text-white">{item.name}</h4>
-                    <p className="text-white text-sm">{item.desc}</p>
-                  </div>
-                  <span className="font-bold text-white">{item.price}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bebidas */}
-          <div className="bg-[#00CDE3] p-8 rounded-3xl shadow-lg border border-gray-100">
-            <h3 className="text-2xl font-serif font-bold text-emerald-950 mb-6 flex items-center gap-3">
-              <span className="bg-blue-100 text-blue-700 p-2 rounded-lg"><Coffee size={20} /></span> Bebidas
-            </h3>
-            <div className="space-y-4">
-              {siteConfig.menuALaCarta.bebidas.map((item, i) => (
-                <div key={i} className="flex justify-between items-start border-b border-gray-50 pb-4 last:border-0 last:pb-0">
-                  <div>
-                    <h4 className="font-bold text-slate-800">{item.name}</h4>
-                    <p className="text-black text-sm">{item.desc}</p>
-                  </div>
-                  <span className="font-bold text-white">{item.price}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
         </div>
       </div>
     </div>
@@ -275,65 +216,32 @@ const ExtraMealsSection = () => (
   <section id="comida-adicional" className="py-24 bg-linear-to-b from-stone-100 to-[#325F63] relative">
     <div className="container mx-auto px-6 max-w-4xl">
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-serif text-[#E4007C] mb-4">Platillos Adicionales</h2>
+        <h2 className="text-3xl md:text-4xl font-serif text-[#E4007C] mb-4">Menú de 4 tiempos con platillos especiales</h2>
         <div className="w-16 h-1.5 bg-amber-500 mx-auto rounded-full mb-6" />
-        <p className="text-slate-600 font-medium">Disfruta de nuestros platillos preparados al momento.</p>
+        <p className="text-slate-600 font-medium">Incluye:</p>
+        <ul className="mt-4 flex flex-wrap justify-center gap-2">
+          {siteConfig.menuEspecial.incluye.map((item) => (
+            <li key={item} className="bg-white text-emerald-800 text-sm font-semibold px-4 py-2 rounded-full border border-emerald-100">{item}</li>
+          ))}
+        </ul>
       </div>
 
       <div className="bg-stone-50 p-8 md:p-12 rounded-3xl shadow-lg border border-stone-200">
         <ul className="space-y-6">
-          {/* Item 1 */}
-          <li className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-stone-200 pb-6 last:border-0 last:pb-0">
-            <div>
-              <h4 className="font-bold text-emerald-900 text-lg">Pechuga Empanizada</h4>
-              <p className="text-slate-500 text-sm mt-1">Acompañada de ensalada fresca y guarnición a elegir.</p>
-            </div>
-            <span className="font-bold text-amber-600 text-lg mt-2 sm:mt-0 sm:ml-4 whitespace-nowrap">$120.00</span>
-          </li>
-          
-          {/* Item 2 */}
-          <li className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-stone-200 pb-6 last:border-0 last:pb-0">
-            <div>
-              <h4 className="font-bold text-emerald-900 text-lg">Milanesa de Res</h4>
-              <p className="text-slate-500 text-sm mt-1">Dorada a la perfección, servida con frijoles y arroz.</p>
-            </div>
-            <span className="font-bold text-amber-600 text-lg mt-2 sm:mt-0 sm:ml-4 whitespace-nowrap">$130.00</span>
-          </li>
-
-          {/* Item 3 */}
-          <li className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-stone-200 pb-6 last:border-0 last:pb-0">
-            <div>
-              <h4 className="font-bold text-emerald-900 text-lg">Tacos Dorados de Pollo</h4>
-              <p className="text-slate-500 text-sm mt-1">Orden de 4, bañados en crema, queso y lechuga fresca.</p>
-            </div>
-            <span className="font-bold text-amber-600 text-lg mt-2 sm:mt-0 sm:ml-4 whitespace-nowrap">$95.00</span>
-          </li>
-
-          {/* Item 4 */}
-          <li className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-stone-200 pb-6 last:border-0 last:pb-0">
-            <div>
-              <h4 className="font-bold text-emerald-900 text-lg">Costilla Asada de Res</h4>
-              <p className="text-slate-500 text-sm mt-1">Corte jugoso acompañado de nopales asados y cebollitas.</p>
-            </div>
-            <span className="font-bold text-amber-600 text-lg mt-2 sm:mt-0 sm:ml-4 whitespace-nowrap">$145.00</span>
-          </li>
-
-          {/* Item 5 */}
-          <li className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-stone-200 pb-6 last:border-0 last:pb-0">
-            <div>
-              <h4 className="font-bold text-emerald-900 text-lg">Mole Poblano con Pollo</h4>
-              <p className="text-slate-500 text-sm mt-1">Receta tradicional con un toque dulce, servido con arroz.</p>
-            </div>
-            <span className="font-bold text-amber-600 text-lg mt-2 sm:mt-0 sm:ml-4 whitespace-nowrap">$115.00</span>
-          </li>
-          
-          {/* Puedes copiar y pegar el bloque <li>...</li> para agregar más platillos */}
+          {siteConfig.menuEspecial.platillos.map((platillo) => (
+            <li key={platillo.name} className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-stone-200 pb-6 last:border-0 last:pb-0">
+              <div>
+                <h3 className="font-bold text-emerald-900 text-lg">{platillo.name}</h3>
+                <p className="text-slate-500 text-sm mt-1">{platillo.desc}</p>
+              </div>
+              <span className="font-bold text-amber-600 text-lg mt-2 sm:mt-0 sm:ml-4 whitespace-nowrap">{platillo.price}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
   </section>
 );
-
 const ReviewsSection = () => {
   // Reseñas de ejemplo (puedes modificarlas o moverlas a siteConfig)
   const reviews = [
@@ -478,6 +386,7 @@ const LocationSection = () => (
                 <p className="text-slate-600 font-medium text-sm">{siteConfig.schedule}</p>
               </div>
             </div>
+
           </div>
         </div>
 
@@ -508,8 +417,22 @@ const Footer = () => (
       <p className="text-amber-400 text-sm font-bold tracking-widest uppercase mb-8">{siteConfig.slogan}</p>
       <div className="flex justify-center gap-6 mb-8 border-b border-emerald-800 pb-8 max-w-md mx-auto">
         <a href="#avisos" className="text-emerald-200 hover:text-white font-medium text-sm transition-colors">Avisos</a>
-        <a href="#menu" className="text-emerald-200 hover:text-white font-medium text-sm transition-colors">Carta</a>
+        <a href="#menu" className="text-emerald-200 hover:text-white font-medium text-sm transition-colors">Menú</a>
         <a href="#ubicacion" className="text-emerald-200 hover:text-white font-medium text-sm transition-colors">Ubicación</a>
+      </div>
+      <div className="flex justify-center gap-5 mb-8">
+        <a href={siteConfig.socialLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Buscar La Puerta Negra en Facebook" className="text-emerald-100 hover:text-white transition-colors">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6" fill="currentColor">
+            <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z" />
+          </svg>
+        </a>
+        <a href={siteConfig.socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Buscar La Puerta Negra en Instagram" className="text-emerald-100 hover:text-white transition-colors">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
       </div>
       <p className="text-white text-xs font-medium tracking-wider">
         ©2026 Restaurante La Puerta Negra. Todos los derechos reservados.<br />
